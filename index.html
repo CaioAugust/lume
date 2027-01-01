@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="lm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lume, assistente com rosto</title>
+<meta name="description" content="O Lume transforma celulares, tablets e painéis Android num assistente com rosto, voz e agentes. Em português.">
+<meta property="og:title" content="Lume, assistente com rosto">
+<meta property="og:description" content="Dê um rosto ao hardware que você já tem.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://caioaugust.github.io/lume/">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0910">
+<script>try{if(!location.hash&&!sessionStorage.lume&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("abrindo")}catch(e){}</script>
+<link rel="stylesheet" href="lume.css">
+<link rel="stylesheet" href="landing-fx/landing-fx.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<!-- fx-skip: AnnotatedText — trocado pelas formas do Lume, que são da marca (olhos.js) -->
+<!-- fx-skip: ScrollHighlight — a frase é contada pelos olhos do Lume na seção "ideia" -->
+<!-- fx-skip: Reveal — entradas feitas com molas da Motion (movimento.src.js) -->
+<!-- fx-skip: Marquee — faixa de integrações retirada a pedido -->
+<!-- fx-skip: VelocityScroll — o site não usa faixas de texto em movimento -->
+<!-- fx-skip: StackedCards — "Um dia com o Lume" já é a narrativa fixa guiada pela rolagem -->
+<div class="abre" id="abre" aria-hidden="true"></div>
+<a class="skip" href="#demo">Pular para a demonstração</a>
+
+<header class="bar" id="bar"><div class="wrap">
+  <a href="#inicio" id="logo" aria-label="Lume, início"></a>
+  <nav id="nav" aria-label="Seções"><a href="#pilula">Pílula</a><a href="#aparelhos">Aparelhos</a><a href="#recursos">Recursos</a><a href="#agentes">Agentes</a><a href="#seu">Personalizar</a><a href="#requisitos">Requisitos</a></nav>
+  <a class="cta ghost small git" href="https://github.com/CaioAugust/lume" target="_blank" rel="noopener" aria-label="Lume no GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a>
+  <a class="cta small" href="#demo">Experimentar</a>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <h1><span data-fx="words">Dê um rosto</span><br><span class="t2" data-fx="words" data-fx-delay="0.18">ao hardware que você já tem</span></h1>
+    <p class="lede" data-fx="reveal" data-fx-delay="0.35">O Lume é um assistente com voz, agentes e tela própria para<br><strong data-morph="celulares antigos|tablets parados|painéis próprios|aparelhos novos">celulares antigos</strong></p>
+    <div class="go" data-fx="reveal" data-fx-delay="0.45"><a class="cta" href="#demo">Experimentar aqui</a><a class="cta ghost" href="#requisitos"><span data-flip="Android 11 ou +">Ver requisitos</span></a></div>
+  </div>
+  <div class="wrap palco" id="demo">
+    <div data-fx="tilt"><div class="device" id="stage"></div></div>
+    <div class="asks scroll" id="asks" role="group" aria-label="Pedidos de exemplo"></div>
+    <p class="fine">Demonstração com dados de exemplo. O site não usa o seu microfone.</p>
+  </div>
+</section>
+
+<section class="say" id="ideia"><div class="fixo">
+  <div class="figura" id="figura"></div>
+  <p class="dizer" id="frase"><span class="so-leitor">Um celular de 2019 não é sucata. É uma tela, um microfone e um alto-falante à espera de um rosto.</span><span class="letras" aria-hidden="true">Um celular de 2019 <span><i style="--n:0">n</i><i style="--n:1">ã</i><i style="--n:2">o</i> <i style="--n:4">é</i> <i style="--n:6">s</i><i style="--n:7">u</i><i style="--n:8">c</i><i style="--n:9">a</i><i style="--n:10">t</i><i style="--n:11">a</i><i style="--n:12">.</i></span> <span><i style="--n:0">É</i> <i style="--n:2">u</i><i style="--n:3">m</i><i style="--n:4">a</i> <i style="--n:6">t</i><i style="--n:7">e</i><i style="--n:8">l</i><i style="--n:9">a</i><i style="--n:10">,</i></span> <span><i style="--n:0">u</i><i style="--n:1">m</i> <i style="--n:3">m</i><i style="--n:4">i</i><i style="--n:5">c</i><i style="--n:6">r</i><i style="--n:7">o</i><i style="--n:8">f</i><i style="--n:9">o</i><i style="--n:10">n</i><i style="--n:11">e</i></span> <span><i style="--n:0">e</i> <i style="--n:2">u</i><i style="--n:3">m</i> <i style="--n:5">a</i><i style="--n:6">l</i><i style="--n:7">t</i><i style="--n:8">o</i><i style="--n:9">-</i><i style="--n:10">f</i><i style="--n:11">a</i><i style="--n:12">l</i><i style="--n:13">a</i><i style="--n:14">n</i><i style="--n:15">t</i><i style="--n:16">e</i></span> <span><i style="--n:0">à</i> <i style="--n:2">e</i><i style="--n:3">s</i><i style="--n:4">p</i><i style="--n:5">e</i><i style="--n:6">r</i><i style="--n:7">a</i> <i style="--n:9">d</i><i style="--n:10">e</i> <i style="--n:12">u</i><i style="--n:13">m</i> <i style="--n:15">r</i><i style="--n:16">o</i><i style="--n:17">s</i><i style="--n:18">t</i><i style="--n:19">o</i><i style="--n:20">.</i></span></span></p>
+</div></section>
+
+<section class="band line" id="pilula"><div class="wrap">
+  <div class="head meio"><h2>Tudo o que acontece <span class="t2">vive numa pílula</span></h2><p>Ela ouve o pedido, abre a resposta e depois encolhe para acompanhar o que ficou em andamento. São as ações ao vivo do Lume, sempre no mesmo lugar da tela.</p></div>
+  <div class="ilha">
+    <div class="figura" id="forma"></div>
+    <div class="palquinho" id="palquinho"></div>
+  </div>
+  <div class="vivas" id="vivas" role="group" aria-label="Ações ao vivo"></div>
+  <div class="trio">
+    <article><div class="cena" aria-hidden="true"><ul class="aros">
+      <li><svg viewBox="0 0 200 52"><path d="M100 2H174A24 24 0 0 1 174 50H26A24 24 0 0 1 26 2Z"/><path class="enche" pathLength="100" d="M100 2H174A24 24 0 0 1 174 50H26A24 24 0 0 1 26 2Z"/></svg><b>Música</b></li>
+      <li><svg viewBox="0 0 200 52"><path d="M100 2H174A24 24 0 0 1 174 50H26A24 24 0 0 1 26 2Z"/><path class="esvazia" pathLength="100" d="M100 2H174A24 24 0 0 1 174 50H26A24 24 0 0 1 26 2Z"/></svg><b>Timer</b></li>
+      <li><svg viewBox="0 0 200 52"><path class="voz" d="M100 2H174A24 24 0 0 1 174 50H26A24 24 0 0 1 26 2Z"/></svg><b>Escutando</b></li>
+      <li><svg viewBox="0 0 200 52"><path class="corre" pathLength="100" d="M100 2H174A24 24 0 0 1 174 50H26A24 24 0 0 1 26 2Z"/></svg><b>Pensando</b></li></ul></div>
+      <h3>O contorno fala</h3><p>Enche com a música, esvazia com o timer, pulsa com a sua voz e corre enquanto o Lume pensa.</p></article>
+    <article><div class="cena" aria-hidden="true"><div class="puxa"><i class="corpo"><b class="lm-num">08:42</b><em></em><em></em></i><i class="dedo"></i></div></div>
+      <h3>Puxe para abrir</h3><p>Para cima ela vira janela, com as ações daquele assunto. Para baixo, volta a ser pílula. Um toque também resolve.</p></article>
+    <article><div class="cena" aria-hidden="true"><div class="toca" id="toca"></div></div>
+      <h3>Impossível não ver</h3><p>Quando o timer termina, a pílula se enche de cor. Adie nove minutos ou conclua ali mesmo.</p></article>
+  </div>
+</div></section>
+
+<section class="band line" id="aparelhos"><div class="wrap">
+  <div class="head"><h2>Um software. <span class="t2">Qualquer tela Android.</span></h2></div>
+  <div class="fits">
+    <div class="kinds" id="kinds" role="group" aria-label="Tipo de aparelho"></div>
+    <div class="bancada" id="bancada" aria-hidden="true">
+      <div class="shell" id="shell"><i class="k1"></i><i class="k2"></i><i class="ear"></i><i class="stand"></i>
+        <div class="screen" id="screen"><svg class="crack" viewBox="0 0 100 100"><path d="M100 34 78 28 64 40 46 36M78 28 72 10 80 0M64 40 60 58 70 74M72 10 56 14"/></svg><i class="lens"></i></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="dia" id="dia">
+  <div class="ceu" id="ceu">
+    <i class="astro sol"></i><i class="astro lua"></i>
+    <canvas id="tempo" aria-hidden="true"></canvas>
+    <div class="dito"><h2>Um dia com o Lume</h2><p id="dito"></p></div>
+    <div class="balcao" aria-hidden="true"></div>
+    <div class="device" id="mesa" aria-hidden="true"></div>
+    <ol class="horas" id="horas" aria-label="Momentos do dia"></ol>
+  </div>
+</section>
+
+<section class="band" id="recursos"><div class="wrap">
+  <div class="head"><h2>Feito para ler <span class="t2">do outro lado da sala</span></h2><p>Números grandes, uma cor de destaque e uma ação principal por tela.</p></div>
+  <div class="tour" data-fx="tabs" data-fx-interval="7000">
+    <div class="tabs" role="tablist" aria-label="Telas do Lume">
+      <button type="button" data-tab><b>Conversa</b><span>Pergunte sobre qualquer assunto. O texto fica na tela e a resposta sai em voz alta.</span></button>
+      <button type="button" data-tab><b>Agenda</b><span>Lembretes, tarefas, compras e checklists no mesmo lugar.</span></button>
+      <button type="button" data-tab><b>Automações</b><span>Por horário, dia da semana e clima. Ele fala, dá a previsão, lê manchetes ou pesquisa.</span></button>
+      <button type="button" data-tab><b>Tempo</b><span>Agora, as próximas horas e os próximos dias, na cidade onde você está.</span></button>
+      <button type="button" data-tab><b>Música</b><span>Os arquivos do aparelho, por nome ou artista. E o que toca em outros apps, com capa e controles.</span></button>
+    </div>
+    <div class="views" id="views"><div data-panel data-tela="Conversa"></div><div data-panel data-tela="Agenda"></div><div data-panel data-tela="Automações"></div><div data-panel data-tela="Tempo"></div><div data-panel data-tela="Música"></div></div>
+  </div>
+  <div class="bento mais">
+    <article class="card w4" data-fx="spotlight"><ul class="festas" id="festas" aria-hidden="true"><li>Natal</li><li>Ano-Novo</li><li>Carnaval</li><li>Festa junina</li></ul><h3>Ele entra no clima</h3><p>Nas datas comemorativas, a tela ganha luzes, um enfeite e uma saudação. São 30 temas, com o calendário de mais de cem países.</p></article>
+    <article class="card w4" data-fx="spotlight"><ul class="lista" aria-hidden="true"><li class="on">Futebol<em>placar</em></li><li>Fórmula 1<em>resultado</em></li><li>Tecnologia<em>manchetes</em></li></ul><h3>Notícias e placares</h3><p>“Quanto ficou o jogo do Flamengo ontem?” Futebol, NBA, Fórmula 1 e NFL, e os destaques do dia por assunto.</p></article>
+    <article class="card w4" data-fx="spotlight"><div class="rosto" id="sente" aria-hidden="true"></div><h3>Ele sente as coisas</h3><p>O rosto muda com o que você diz, com a música, com o tempo lá fora e com a hora. Diga “eu te amo” e veja.</p></article>
+  </div>
+</div></section>
+
+<section class="forma-unica" id="forma-unica" aria-labelledby="forma-titulo"><div class="fixo-cena">
+  <h2 class="so-leitor" id="forma-titulo">A mesma forma, do olho ao nome</h2>
+  <p class="so-leitor">Os olhos do Lume se abrem, um deles se deita e vira a pílula. Ela ouve o pedido de um timer de 10 minutos, abre, conta o tempo e enche a tela de cor quando acaba. A cor se recolhe no mascote, que entra no nome Lume.</p>
+  <div class="cena-viva" aria-hidden="true">
+    <svg class="tinta"></svg>
+    <p class="pedido" data-texto="Ei, Lume, timer de 10 minutos"></p>
+    <p class="conta-hora lm-num">10:00</p>
+    <div class="nome"></div>
+    <div class="falas"><p>Parece desligado</p><p>Só estava esperando você</p><p>Um olho se deita e vira a pílula</p><p>Ela ouve o pedido</p><p>Abre e cuida do tempo</p><p class="cheia">E avisa quando acaba</p><p>Tudo sai do mesmo rosto</p></div>
+  </div>
+</div></section>
+
+<section class="band line" id="dentro"><div class="wrap">
+  <div class="head"><h2>Por dentro, <span class="t2">sem mistério</span></h2><p>O que roda no aparelho, o que depende da internet e o que fica sob o seu controle.</p></div>
+  <div class="bento">
+    <article class="card w7" data-fx="spotlight"><div class="ouve" aria-hidden="true"><canvas id="onda"></canvas><span class="janela" id="janela">1,6 s</span></div><h3>A chamada é ouvida ali mesmo</h3><p>Um modelo neural pequeno avalia os últimos 1,6 segundo de áudio a cada 80 ms. A espera por “Ei, Lume” não envia som para lugar nenhum, e dá para treinar com a sua voz.</p></article>
+    <article class="card w5" data-fx="spotlight"><ul class="lista" aria-hidden="true"><li>Tela inicial original<i></i></li><li class="on">Lume<i></i></li></ul><h3>Pode ser a tela inicial</h3><p>Liga junto com o aparelho. Os outros aplicativos continuam a um toque, e dá para desfazer.</p></article>
+    <article class="card w4" data-fx="spotlight"><ul class="lista" aria-hidden="true"><li class="on">Gemini<em>cifrada</em></li><li>Claude<em>opcional</em></li><li>ChatGPT<em>opcional</em></li></ul><h3>A chave é sua</h3><p>Você usa a sua conta de IA, vê o custo aproximado e define um teto por dia para os agentes.</p></article>
+    <article class="card w4" data-fx="spotlight"><ul class="lista feito" aria-hidden="true"><li>Alarmes</li><li>Timers</li><li>Listas</li></ul><h3>Funciona sem internet</h3><p>Alarmes, timers, lembretes e listas não dependem de conexão nem de chave de IA.</p></article>
+    <article class="card w4" data-fx="spotlight"><div class="par" aria-hidden="true"><svg id="qr" viewBox="0 0 21 21"></svg><span class="lm-num">482 917</span></div><h3>Pareia por QR code</h3><p>O celular lê o código, você confere o mesmo número nas duas telas e autoriza. Tudo na rede local.</p></article>
+    <article class="card w12 aberto" data-fx="spotlight"><div><h3>O código é aberto</h3><p>Veja como ele funciona, adapte ao seu aparelho e contribua. Sem anúncios, sem conta do Lume e sem coleta de uso. Licença GPL 3.0.</p></div><a class="cta ghost" href="https://github.com/CaioAugust/lume" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Ver no GitHub</a></article>
+  </div>
+  <dl class="nums">
+    <div><dd data-count="28">28</dd><dt>mascotes animados</dt></div><div><dd data-count="22">22</dd><dt>relógios</dt></div><div><dd data-count="13">13</dd><dt>cores de tema</dt></div><div><dd data-count="6">6</dd><dt>agentes prontos</dt></div>
+  </dl>
+</div></section>
+
+<section class="band line" id="agentes"><div class="wrap">
+  <div class="head"><h2>Agentes que trabalham <span class="t2">com limites</span></h2><p>Tarefas longas vão para os Lume Agents. Seis já vêm prontos e você cria até doze, com rosto, função e permissões próprias.</p></div>
+  <div class="team" id="team" role="group" aria-label="Agentes"></div>
+  <div class="job" id="job" aria-live="polite"></div>
+  <ul class="rules">
+    <li><b>Pergunta antes</b> de mudar ou apagar algo que já existia, ou de criar uma rotina.</li>
+    <li><b>Não compra,</b> não paga e não envia mensagens.</li>
+    <li><b>Desfaz</b> o que criou, com um toque.</li>
+    <li><b>Mostra o custo</b> aproximado de cada tarefa e respeita um teto por dia.</li>
+  </ul>
+</div></section>
+
+<section class="band line" id="seu"><div class="wrap">
+  <div class="head"><h2>Escolha uma cor. <span class="t2">O site muda junto.</span></h2><p>No Lume é igual: o tema inteiro nasce de uma cor só. Depois você decide quem mora na tela.</p></div>
+  <div class="make">
+    <div><div class="device" id="preview"></div><p class="fine">Arraste o rosto para virar a cabeça. Toque para cutucar.</p></div>
+    <div class="picks">
+      <h3>Cor</h3><div class="dots" id="dots" role="group" aria-label="Cor do Lume"></div>
+      <h3>Olhos</h3><div class="shapes" id="shapes" role="group" aria-label="Formato dos olhos"></div>
+      <h3>Humor</h3><div class="shapes" id="moods" role="group" aria-label="Humor"></div>
+    </div>
+  </div>
+  <div class="cast scroll" id="cast" role="group" aria-label="Mascotes"></div>
+</div></section>
+
+<section class="band night" id="relogios"><div class="wrap">
+  <div class="clock-top"><div class="mini" id="clockface"></div><canvas id="clock" role="img" aria-label="Relógio do Lume com a hora atual"></canvas></div>
+  <div class="head row"><div><h2>Parado, <span class="t2">é um relógio</span></h2><p>Com data, clima e próximo alarme. À noite a tela escurece aos poucos e o mascote dorme.</p></div>
+    <button class="cta ghost" id="turn" type="button">Adiantar um minuto</button></div>
+  <div class="faces scroll" id="faces" role="group" aria-label="Estilo do relógio"></div>
+</div></section>
+
+<section class="band" id="celular"><div class="wrap pair">
+  <div class="copy">
+    <h2>O Lume também <span class="t2">vai no bolso</span></h2>
+    <p>Com o Lume Companion App, você controla o Lume Device pelo celular ou pelo computador, na mesma rede Wi-Fi.</p>
+    <ul class="plain">
+      <li><b>Conecta por QR code,</b> com o mesmo número nas duas telas.</li>
+      <li><b>Até cinco aparelhos</b> controlam o mesmo Lume.</li>
+      <li><b>É opcional.</b> O Lume funciona inteiro sem ele.</li>
+    </ul>
+    <button class="cta ghost" id="again" type="button">Repetir o exemplo</button>
+  </div>
+  <div class="duo" aria-hidden="true"><div class="phone" id="phone"></div><div class="device far" id="far"></div></div>
+</div></section>
+
+<section class="band line" id="privacidade"><div class="wrap">
+  <div class="figura cofre" id="cofre"></div>
+  <div class="head"><h2>Você sabe o que <span class="t2">sai do aparelho</span></h2></div>
+  <div class="two">
+    <div><h3>Fica no aparelho</h3><ul>
+      <li>A chamada “Ei, Lume” e as gravações do treino de voz</li>
+      <li>Alarmes, timers, lembretes e listas</li>
+      <li>A agenda, guardada no próprio app</li>
+      <li>A sua chave de IA, cifrada</li></ul></div>
+    <div><h3>Usa a internet</h3><ul>
+      <li>Perguntas sobre qualquer assunto, pelo Gemini</li>
+      <li>A transcrição do pedido, pelo Gemini ou pelo reconhecimento de voz do Android</li>
+      <li>Clima, notícias e placares</li>
+      <li>A sua localização, se você permitir, arredondada para cerca de 1 km</li>
+      <li>Pedidos aos agentes, pela IA que você cadastrar</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band line" id="requisitos"><div class="wrap ficha">
+  <div class="head"><h2>O que <span class="t2">precisa</span></h2><p>Se o aparelho for recente, melhor ainda: a tela e o microfone ajudam, e as respostas chegam mais rápido.</p></div>
+  <dl class="spec">
+    <div><dt>Sistema</dt><dd>Android 11 ou mais novo</dd></div>
+    <div><dt>Processador</dt><dd>ARM</dd></div>
+    <div><dt>Espaço livre</dt><dd>Cerca de 350 MB</dd></div>
+    <div><dt>Tela</dt><dd>Sensível ao toque, na horizontal</dd></div>
+    <div><dt>Som</dt><dd>Microfone e alto-falante</dd></div>
+    <div><dt>Energia</dt><dd>Sempre na tomada</dd></div>
+    <div><dt>Chave de IA</dt><dd>Só para perguntas abertas, vozes do Gemini e agentes</dd></div>
+    <div><dt>Preço</dt><dd>Grátis, com código aberto</dd></div>
+    <div><dt>Idioma</dt><dd>Português do Brasil</dd></div>
+  </dl>
+</div></section>
+
+<section class="band line" id="duvidas"><div class="wrap ficha">
+  <div class="head"><h2>Dúvidas <span class="t2">diretas</span></h2></div>
+  <div class="faq">
+    <details><summary>Onde eu baixo?</summary><p>O APK está na <a href="https://github.com/CaioAugust/lume/releases/latest" target="_blank" rel="noopener">página de versões do GitHub</a>. Abra o arquivo no aparelho, permita a instalação e siga o passeio. O <a href="https://github.com/CaioAugust/lume/blob/main/docs/instalar.md" target="_blank" rel="noopener">guia</a> explica cada passo.</p></details>
+    <details><summary>Preciso de uma chave de IA?</summary><p>Só para perguntas sobre qualquer assunto, as vozes do Gemini e os agentes. O app não cobra nada, mas a chave pode ter custos conforme o uso. Timers, listas, clima, notícias, música e relógios funcionam sem ela.</p></details>
+    <details><summary>Ele manda o que eu falo para a internet?</summary><p>A chamada “Ei, Lume” é reconhecida no aparelho. Depois dela, o pedido é transcrito pelo Gemini, se você usar a sua chave, ou pelo reconhecimento de voz do Android, que pode enviar o áudio pela internet. Nos ajustes, você decide se permite a transcrição pela internet.</p></details>
+    <details><summary>Ele procura músicas na internet?</summary><p>Não. Ele toca os arquivos do aparelho e controla os apps que você já usa, como o Spotify. Para isso o Android pede o acesso às notificações, e o Lume não lê as suas.</p></details>
+    <details><summary>Um agente pode gastar meu dinheiro?</summary><p>Ele não compra, não paga e não envia mensagens. O uso da IA tem custo aproximado visível em cada tarefa e um teto por dia.</p></details>
+    <details><summary>Dá para usar num painel que eu montei?</summary><p>Dá, se ele roda Android 11 ou mais novo e tem toque, microfone e alto-falante. O Lume pode ser a tela inicial e abrir junto com o painel.</p></details>
+  </div>
+</div></section>
+
+<section class="fim" id="comecar">
+  <div class="wrap">
+    <h2><span data-fx="words" data-fx-trigger="view">Ele já está na sua gaveta.</span><br><span class="t2" data-fx="words" data-fx-trigger="view" data-fx-delay="0.2">Falta o rosto.</span></h2>
+    <div class="go"><a class="cta" href="https://github.com/CaioAugust/lume" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Ver no GitHub</a><a class="cta ghost" href="#demo"><span data-flip="Voltar à demo">Experimentar</span></a></div>
+  </div>
+  <button class="turma" id="turma" type="button" aria-label="Fazer os mascotes pularem"></button>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot"><p>Lume, assistente com rosto. Em português.</p>
+  <nav aria-label="Rodapé"><a href="#pilula">Pílula</a><a href="#aparelhos">Aparelhos</a><a href="#dia">Um dia</a><a href="#recursos">Recursos</a><a href="#agentes">Agentes</a><a href="#relogios">Relógios</a><a href="#celular">Companion App</a><a href="#privacidade">Privacidade</a><a href="#duvidas">Dúvidas</a><a href="https://github.com/CaioAugust/lume" target="_blank" rel="noopener">GitHub</a></nav></div>
+  <p class="legal">Lume é software livre, sob a licença GNU GPL 3.0. Avatares do Open Bot Avatar, de Dominik Scholz, sob licença MIT. Fonte Manrope, sob licença OFL. Ícones Material, sob licença Apache 2.0. Movimento com Motion e Lenis, sob licença MIT. Gemini, Claude, ChatGPT, Android, Spotify e GitHub são marcas de seus donos.</p>
+  <div class="marca" id="foot" aria-hidden="true"></div>
+</div></footer>
+
+<script src="lume.js"></script>
+<script src="motor.js"></script>
+<script src="telas.js"></script>
+<script src="olhos.js"></script>
+<script src="cena.js"></script>
+<script src="relogios.js"></script>
+<script src="site.js"></script>
+<script src="movimento.js"></script>
+<script type="module" src="landing-fx/landing-fx.js"></script>
+</body>
+</html>

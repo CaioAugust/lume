@@ -1,0 +1,104 @@
+/* landing-fx.css — estilos do kit vanilla. Ligue as variáveis aos tokens do app (ex.: --fx-accent: var(--primary)). */
+:root {
+  --fx-accent: #4f46e5;        /* cor das marcações e destaques: use a primária do app */
+  --fx-marker: #facc15;        /* marca-texto */
+  --fx-card: #ffffff;          /* fundo dos cards empilhados */
+  --fx-border: rgba(0, 0, 0, 0.1);
+  --fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* texto palavra a palavra */
+.fx-mask { display: inline-block; overflow: hidden; padding-bottom: 0.1em; vertical-align: bottom; }
+.fx-word { display: inline-block; white-space: pre; opacity: 0; transform: translateY(0.45em); filter: blur(8px);
+  transition: opacity 0.7s var(--fx-ease), transform 0.7s var(--fx-ease), filter 0.7s var(--fx-ease); }
+.fx-word.fx-in { opacity: 1; transform: none; filter: blur(0); }
+
+/* reveal */
+.fx-reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--fx-ease), transform 0.6s var(--fx-ease); }
+.fx-reveal.fx-in { opacity: 1; transform: none; }
+
+/* marcações */
+.fx-annotate { position: relative; display: inline-block; white-space: nowrap; isolation: isolate; color: inherit; }
+.fx-mark { position: absolute; pointer-events: none; color: var(--fx-accent); }
+.fx-mark svg { position: absolute; inset: 0; overflow: visible; }
+.fx-mark-under { left: 0; right: 0; bottom: -0.32em; height: 0.5em; }
+.fx-mark-mid { left: 0; right: 0; top: 50%; height: 0.5em; transform: translateY(-50%); }
+.fx-mark-around { left: -0.4em; right: -0.4em; top: -0.3em; bottom: -0.3em; }
+.fx-hl { position: absolute; left: -0.25rem; right: -0.25rem; top: 0.12em; bottom: 0.12em; z-index: -1; border-radius: 3px;
+  opacity: 0.35; transform: scaleX(0) rotate(-1deg); transform-origin: left; transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1); }
+.fx-annotate[data-annotate="highlight"]:not([data-annotate-color]) .fx-hl { background: var(--fx-marker) !important; }
+.fx-hl.fx-in { transform: scaleX(1) rotate(-1deg); }
+
+/* palavra rotativa */
+.fx-morph { display: inline-grid; vertical-align: baseline; }
+.fx-morph > .fx-morph-ghost, .fx-morph > .fx-morph-word { grid-area: 1 / 1; }
+.fx-morph-ghost { visibility: hidden; }
+.fx-morph-word { transition: opacity 0.3s ease, transform 0.3s var(--fx-ease), filter 0.3s ease; }
+.fx-morph-word.fx-out { opacity: 0; transform: translateY(-0.35em); filter: blur(8px); }
+.fx-morph-word.fx-enter { opacity: 0; transform: translateY(0.35em); filter: blur(8px); transition: none; }
+.fx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* troca letra a letra */
+.fx-flip { display: inline-flex; }
+.fx-flip-cell { position: relative; display: inline-block; overflow: hidden; white-space: pre; line-height: 1.1; }
+.fx-flip-cell > span { display: inline-block; transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1) var(--d); }
+.fx-flip-cell > .fx-flip-to { position: absolute; left: 0; top: 0; transform: translateY(110%); }
+:is(a, button):hover .fx-flip-cell > span:first-child, .fx-flip:hover .fx-flip-cell > span:first-child,
+:is(a, button):focus-visible .fx-flip-cell > span:first-child, .fx-flip:focus-visible .fx-flip-cell > span:first-child { transform: translateY(-110%); }
+:is(a, button):hover .fx-flip-cell > .fx-flip-to, .fx-flip:hover .fx-flip-cell > .fx-flip-to,
+:is(a, button):focus-visible .fx-flip-cell > .fx-flip-to, .fx-flip:focus-visible .fx-flip-cell > .fx-flip-to { transform: translateY(0); }
+
+/* scramble */
+[data-scramble] { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+/* marquee */
+.fx-marquee { position: relative; overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+.fx-marquee-track { display: flex; width: max-content; animation: fx-marquee 40s linear infinite; }
+.fx-marquee:hover .fx-marquee-track { animation-play-state: paused; }
+.fx-marquee-copy { display: flex; gap: 3rem; padding-right: 3rem; align-items: center; }
+@keyframes fx-marquee { to { transform: translateX(-50%); } }
+
+/* faixa por velocidade */
+.fx-velocity { overflow: hidden; white-space: nowrap; }
+.fx-velocity-track { display: flex; gap: 2rem; width: max-content; transform: translateX(-25%); will-change: transform; }
+
+/* marca-texto no scroll */
+.fx-shl { position: relative; display: inline-block; isolation: isolate; }
+.fx-shl-bg { position: absolute; left: -0.25rem; right: -0.25rem; top: 0.1em; bottom: 0.1em; z-index: -1; border-radius: 3px;
+  background: color-mix(in oklab, var(--fx-marker) 45%, transparent); transform: scaleX(0); transform-origin: left; }
+
+/* mockup inclinado */
+.fx-tilt { perspective: 1200px; }
+.fx-tilt > * { transform-origin: top center; transform: rotateX(18deg) scale(0.92); }
+
+/* cards empilhados */
+.fx-stack-slot { position: sticky; top: 0; display: flex; justify-content: center; align-items: flex-start; height: 100vh; }
+.fx-stack-card { position: relative; width: 100%; transform-origin: top center; }
+
+/* abas automáticas */
+.fx-panel { display: none; animation: fx-fade 0.35s var(--fx-ease); }
+.fx-panel.fx-active { display: block; }
+.fx-tab { position: relative; overflow: hidden; }
+.fx-tab[aria-selected="true"] { color: inherit; }
+.fx-tab[aria-selected="false"] { opacity: 0.6; }
+.fx-tab.fx-running::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--fx-accent);
+  transform-origin: left; animation: fx-progress var(--fx-interval, 6000ms) linear forwards; }
+@keyframes fx-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fx-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* spotlight */
+.fx-spotlight { position: relative; overflow: hidden; transition: transform 0.2s ease; }
+.fx-spotlight:hover { transform: translateY(-2px); }
+.fx-spotlight::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+  background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklab, var(--fx-accent) 18%, transparent), transparent 60%); }
+.fx-spotlight:hover::after { opacity: 1; }
+
+/* movimento reduzido: tudo no estado final */
+@media (prefers-reduced-motion: reduce) {
+  .fx-word, .fx-reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .fx-hl { transform: scaleX(1) rotate(-1deg) !important; transition: none !important; }
+  .fx-marquee-track, .fx-tab.fx-running::before { animation: none !important; }
+  .fx-tilt > *, .fx-stack-card { transform: none !important; }
+  .fx-flip-cell > span { transition: none !important; }
+}
