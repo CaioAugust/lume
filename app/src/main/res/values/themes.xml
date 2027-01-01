@@ -1,0 +1,23 @@
+<resources>
+    <style name="Lume" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#110F18</item>
+        <item name="android:colorAccent">#C8B5FF</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+    <style name="Eye0"><item name="android:colorAccent">#C8B5FF</item></style>
+    <style name="Eye1"><item name="android:colorAccent">#83DBFF</item></style>
+    <style name="Eye2"><item name="android:colorAccent">#80E7BF</item></style>
+    <style name="Eye3"><item name="android:colorAccent">#FFCA73</item></style>
+    <style name="Eye4"><item name="android:colorAccent">#FF98BE</item></style>
+    <style name="Eye5"><item name="android:colorAccent">#FFFFFF</item></style>
+    <style name="Eye6"><item name="android:colorAccent">#FF9F8F</item></style>
+    <style name="Eye7"><item name="android:colorAccent">#FFB067</item></style>
+    <style name="Eye8"><item name="android:colorAccent">#DCEF7C</item></style>
+    <style name="Eye9"><item name="android:colorAccent">#9FE58A</item></style>
+    <style name="Eye10"><item name="android:colorAccent">#6FE3D8</item></style>
+    <style name="Eye11"><item name="android:colorAccent">#A3B8FF</item></style>
+    <style name="Eye12"><item name="android:colorAccent">#E3A6FF</item></style>
+</resources>

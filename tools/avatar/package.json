@@ -1,0 +1,1 @@
+{"name":"lume-avatar","private":true,"type":"module","scripts":{"build":"node generate.mjs"},"dependencies":{"open-bot-avatar":"0.5.2"},"devDependencies":{"@resvg/resvg-js":"2.6.2","esbuild":"0.25.12"}}

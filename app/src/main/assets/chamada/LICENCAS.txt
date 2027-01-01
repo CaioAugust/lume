@@ -1,0 +1,8 @@
+ei-lume.onnx: modelo da chamada "Ei, Lume", treinado do zero para o Lume (GPL 3.0).
+Nenhum modelo pronto foi usado como base. Dados do treino:
+- FLEURS, do Google (CC BY 4.0): https://huggingface.co/datasets/google/fleurs
+- Vozes Piper en_US-libritts-high (LibriTTS, CC BY 4.0), pt_BR-faber-medium
+  (CC0, sobre a base Hi-Fi TTS, CC BY 4.0), pt_BR-cadu-medium e pt_BR-jeff-medium (CC0):
+  https://huggingface.co/rhasspy/piper-voices
+Os audios foram alterados: tom, eco, ruido e volume. CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/

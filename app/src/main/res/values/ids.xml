@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Whether a part of the home screen is meant to be visible, while it still fades. -->
+    <item name="shown" type="id"/>
+</resources>

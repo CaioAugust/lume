@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Your own key goes in local.properties, which never enters the repository. See docs/compilar.md.
+def local = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) localFile.withInputStream { local.load(it) }
+
+android {
+    namespace 'br.com.lume'
+    buildFeatures { aidl true }
+    compileSdk 36
+    defaultConfig {
+        applicationId 'br.com.lume'
+        minSdk 30
+        targetSdk 36
+        ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
+        testInstrumentationRunner "br.com.lume.ScreenTest"
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        if (local['lume.store']) own {
+            storeFile file(local['lume.store'])
+            storePassword local['lume.storePassword']
+            keyAlias local['lume.alias']
+            keyPassword local['lume.keyPassword'] ?: local['lume.storePassword']
+        }
+    }
+    buildTypes {
+        release {
+            // Without a key of your own, the release build is signed with the debug key of the computer.
+            signingConfig signingConfigs.findByName('own') ?: signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation project(":common")
+    implementation project(":agent")
+    implementation 'com.alphacephei:vosk-android:0.3.75'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'net.java.dev.jna:jna:5.18.1@aar'
+    implementation 'com.google.zxing:core:3.5.3'
+    // Runs the speech feature models in assets/chamada (MIT licence).
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.32.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

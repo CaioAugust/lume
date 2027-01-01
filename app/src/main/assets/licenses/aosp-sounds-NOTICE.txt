@@ -1,0 +1,19 @@
+Lume alert sounds
+Derived from the Android Open Source Project framework audio library.
+https://android.googlesource.com/platform/frameworks/base/+/ed0b94d6896e77b87b65d0c4365386b45e40343f/data/sounds/
+
+Copyright 2005-2008 The Android Open Source Project
+This product includes software developed as part of
+The Android Open Source Project (http://source.android.com).
+
+Doink: Dave Sparks, copyright (c) 2009 Android Open Source Project.
+The audio files retain metadata supplied by their original authors.
+
+Alarms: Alarm_Classic (Cesium), Argon, Helium, Neon.
+Reminders: Capella, Polaris, Pizzicato, Procyon.
+Notifications: Doink, Adara, Alya, Selenium.
+
+Lume converted these recordings to mono, adjusted peak levels, and encoded
+them as Ogg Vorbis with selectable fades. Alarm_Classic repeats six times.
+
+Licensed under the Apache License, Version 2.0; see aosp-sounds-APACHE-2.0.txt.

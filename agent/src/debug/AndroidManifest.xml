@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Only in the debug build: answers from a script, so the agents can be tried without a key or cost. -->
+        <provider android:name=".Rehearsal" android:authorities="br.com.lume.agent.rehearsal" android:exported="false"/>
+    </application>
+</manifest>
