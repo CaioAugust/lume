@@ -186,14 +186,17 @@ const val WIDE = 648
 fun FrameLayout.shell(app: String, heading: String, sections: List<Section>, close: () -> Unit): TextView {
     action(br.com.lume.common.R.drawable.ic_arrow_back, "Voltar", 24, 12) { close() }
     label(app, Type.HEADLINE, 96, 12, 176, 56)
+    // More than six come closer together, to stay on the screen.
+    val pitch = minOf(64, 384 / sections.size.coerceAtLeast(1))
+    val tall = pitch - if (pitch < 64) 4 else 8
     sections.forEachIndexed { i, section ->
-        val row = box(24, 84 + i * 64, 240, 56)
+        val row = box(24, 84 + i * pitch, 240, tall)
         row.contentDescription = section.title + if (section.news) ", com novidade" else ""
         row.isSelected = section.active
         row.press(if (section.active) raised else 0, 20) { if (!section.active) section.open() }
-        row.icon(section.icon, 16, 16, 24, if (section.active) accent else muted)
-        row.label(section.title, Type.STRONG, 56, 0, 150, 56, if (section.active) white else muted)
-        if (section.news) row.box(214, 23, 10, 10, accent, 5)
+        row.icon(section.icon, 16, (tall - 24) / 2, 24, if (section.active) accent else muted)
+        row.label(section.title, Type.STRONG, 56, 0, 150, tall, if (section.active) white else muted)
+        if (section.news) row.box(214, (tall - 10) / 2, 10, 10, accent, 5)
     }
     return label(heading, Type.TITLE, SIDE, 12, 440, 56)
 }

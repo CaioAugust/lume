@@ -31,6 +31,6 @@ Para o Lume abrir quando o aparelho ligar, escolha **Lume** em **Ajustes → Apa
 ## Música
 
 - **Músicas do aparelho:** copie os arquivos para a pasta `Music` e abra **Aplicativos → Música**. O Lume pede a permissão ali mesmo.
-- **Música de outros apps:** em **Ajustes → Aparelho → Música de outros apps**, toque em **Permitir** e ligue o Lume na lista do Android. O Android chama isso de acesso às notificações; o Lume só usa para saber o que está tocando e controlar.
+- **Música de outros apps:** em **Ajustes → Permissões → Música de outros apps**, toque em **Permitir** e ligue o Lume na lista do Android. O Android chama isso de acesso às notificações; o Lume só usa para saber o que está tocando e controlar.
 
   **Se a chave aparecer apagada ou o Android negar o acesso:** do Android 13 em diante, ele protege esse acesso em apps instalados por APK. Toque na chave uma vez e feche o aviso. Depois abra **Configurações → Apps → Lume**, toque nos três pontos e em **Permitir configurações restritas**, e ligue o Lume na lista. O próprio Lume mostra esse caminho quando o acesso é negado. Libere só se você baixou o APK daqui.

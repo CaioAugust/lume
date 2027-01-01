@@ -20,7 +20,8 @@ enum class Topic(val title: String, val icon: Int) {
     LOOK("Mascote e cores", R.drawable.ic_palette),
     REST("Sempre ativa", R.drawable.ic_bedtime),
     PRIVACY("IA e privacidade", R.drawable.ic_lock),
-    DEVICE("Aparelho", R.drawable.ic_devices)
+    DEVICE("Aparelho", R.drawable.ic_devices),
+    PERMITS("Permissões", R.drawable.ic_check_circle_outline)
 }
 
 /** Just opened: it arrives moving. Later the page is only rebuilt by what changes in it. */
@@ -47,25 +48,37 @@ fun MainActivity.settings() {
         Topic.REST -> list.rest()
         Topic.PRIVACY -> list.privacy()
         Topic.DEVICE -> list.device()
+        Topic.PERMITS -> list.permits()
     }
     list.finish()
 }
 
-/** The six topics with how each stands. One that needs the person says so in the accent color. */
+/** The topics with how each stands. One that needs the person says so in the accent color. */
 private fun MainActivity.settingsHome() = with(root) {
     head("Ajustes") { leaveSettings() }
-    Topic.entries.forEachIndexed { i, topic ->
+    Topic.entries.filter { it != Topic.PERMITS }.forEachIndexed { i, topic ->
         val (state, attention) = summary(topic)
-        val card = box(24 + i % 3 * 308, 84 + i / 3 * 192, 296, 180)
+        val card = box(24 + i % 3 * 308, 84 + i / 3 * 152, 296, 144)
         card.contentDescription = topic.title
         card.stateDescription = state.replace("\n", ", ")
         card.press(panel, 20) { openSettings(topic) }
-        card.box(24, 20, 48, 48, raised, 24).icon(topic.icon, 12, 12, 24, accent)
-        if (attention) card.box(262, 24, 10, 10, accent, 5)
-        card.label(topic.title, Type.HEADLINE, 24, 76, 256)
-        card.label(state, Type.SUPPORT, 24, 112, 256, 48, if (attention) accent else muted, android.view.Gravity.TOP, 2)
+        card.box(20, 16, 40, 40, raised, 20).icon(topic.icon, 8, 8, 24, accent)
+        if (attention) card.box(266, 20, 10, 10, accent, 5)
+        card.label(topic.title, Type.HEADLINE, 20, 58, 264)
+        card.label(state, Type.SUPPORT, 20, 90, 264, 48, if (attention) accent else muted, android.view.Gravity.TOP, 2)
         if (settingsScroll == FRESH) card.enter(i * 30L)
     }
+    // The permissions close the page, the whole width: what is missing is read at once.
+    val (state, attention) = summary(Topic.PERMITS)
+    val bar = box(24, 388, 912, 72)
+    bar.contentDescription = Topic.PERMITS.title
+    bar.stateDescription = state
+    bar.press(panel, 20) { openSettings(Topic.PERMITS) }
+    bar.box(20, 16, 40, 40, raised, 20).icon(Topic.PERMITS.icon, 8, 8, 24, accent)
+    bar.label(Topic.PERMITS.title, Type.HEADLINE, 76, 0, 160, 72)
+    bar.label(state, Type.SUPPORT, 244, 0, 616, 72, if (attention) accent else muted, android.view.Gravity.CENTER_VERTICAL or android.view.Gravity.END)
+    bar.icon(R.drawable.ic_next_month, 872, 24, 24, muted)
+    if (settingsScroll == FRESH) bar.enter(6 * 30L)
     settingsScroll = 0
 }
 
@@ -84,8 +97,15 @@ private fun MainActivity.summary(topic: Topic): Pair<String, Boolean> = when (to
     Topic.REST -> (if (ambientSeconds == 0) "Desligada" else "Relógio ${clockFace.title}\nDepois de ${intervalLabel(ambientSeconds)}") to false
     Topic.PRIVACY -> if (!vault.ready) "Falta a chave do Gemini" to true
         else "Gemini conectado\nTranscrição: " + (if (prefs.getBoolean("cloudMic", true)) "Gemini" else "no aparelho") to false
-    Topic.DEVICE -> if (!agenda.precise) "Alarmes podem atrasar" to true
-        else (if (link.paired) "Companion conectado" else "Companion não conectado") + "\nClima de ${city()}" to false
+    Topic.DEVICE -> (if (link.paired) "Companion conectado" else "Companion não conectado") + "\nClima de ${city()}" to false
+    Topic.PERMITS -> {
+        val missing = permits().filter { !it.given }.sortedByDescending { it.needed }
+        when (missing.size) {
+            0 -> "Tudo permitido"
+            1, 2 -> "Falta permitir: " + missing.joinToString(" e ") { it.title.replaceFirstChar(Char::lowercase) }
+            else -> "Falta permitir: ${missing[0].title.replaceFirstChar(Char::lowercase)} e mais ${missing.size - 1}"
+        } to missing.any { it.needed }
+    }
 }
 
 private fun colorName(color: Int) = colorNames.getOrElse(colors.indexOf(color)) { "Personalizada" }
@@ -421,21 +441,15 @@ private fun SettingsList.device() = with(app) {
         open("Lume Companion App", "Controle o Lume pelo celular ou pelo computador.",
             if (link.paired) "${link.companions.all.size} de ${Companions.LIMIT}" else "Conectar") { show(Page.LINK) }
     }
-    group("Clima e música") {
+    group("Clima") {
         val follows = followsPlace && canPlace
         toggle("Usar a minha localização", if (follows) "A cidade acompanha o aparelho." else "Descobre a sua cidade sozinho.", follows) {
             followPlace(!follows)
             show(Page.SETTINGS)
         }
         open("Cidade da previsão", "Dados de MET Norway e Open-Meteo.", city()) { changeCity() }
-        open("Músicas do aparelho", "Toca os arquivos de música guardados aqui.", if (player.canRead) "Permitido" else "Permitir") { player.allow() }
-        open("Música de outros apps", "Mostra e controla o que toca em outros apps. O Lume não lê suas notificações.",
-            if (player.canFollow) "Ligado" else "Permitir") { player.allowOthers() }
     }
     group("Android") {
-        if (!agenda.precise) open("Horários exatos", "Autorize para os alarmes não atrasarem.", "Permitir") {
-            startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
-        }
         open("Tela inicial", "O app que abre ao ligar e ao tocar em Início.", if (isHomeApp()) "Lume" else "Outro app") { chooseHome() }
         open("Wi-Fi, Bluetooth e sistema", "Abre as configurações do Android.") { openAndroidSettings() }
     }

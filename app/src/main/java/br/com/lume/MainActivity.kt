@@ -605,9 +605,10 @@ class MainActivity : Activity(), MascotStage {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        permitAnswered(permissions)
         if (permissions.any { it in placePermissions }) {
             if (canPlace) findPlace(asked = true)
-            else if (requestCode == PLACE_ACCESS && page == Page.SETTINGS) toast("Permita a localização nas configurações do Android.")
+            else if (requestCode == PLACE_ACCESS && page == Page.SETTINGS && settingsTopic != Topic.PERMITS) toast("Permita a localização nas configurações do Android.")
             if (page == Page.SETTINGS) show(page)
         }
         if (requestCode == 10) training.permission()

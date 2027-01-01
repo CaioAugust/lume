@@ -14,7 +14,7 @@ import kotlin.concurrent.thread
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-internal const val PLACE_ACCESS = 14
+internal const val PLACE_ACCESS = 16
 internal val placePermissions = arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)
 
 /** Whether the city follows the device. It does until the person types one. */
@@ -22,7 +22,7 @@ val MainActivity.followsPlace get() = prefs.getBoolean("cityAuto", !prefs.contai
 val MainActivity.canPlace get() = placePermissions.any { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
 /** What in this device can tell where it is. Some, like smart displays, have nothing. */
-private fun MainActivity.placeSources(): List<String> {
+internal fun MainActivity.placeSources(): List<String> {
     val known = getSystemService(LocationManager::class.java).allProviders
     return listOfNotNull(if (Build.VERSION.SDK_INT >= 31) LocationManager.FUSED_PROVIDER else null,
         LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER).filter { it in known }
