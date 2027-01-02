@@ -18,7 +18,8 @@
   <a href="https://github.com/CaioAugust/lume/releases/latest"><b>Baixar o APK</b></a> ·
   <a href="docs/instalar.md"><b>Instalar</b></a> ·
   <a href="docs/comandos.md"><b>O que dizer</b></a> ·
-  <a href="#perguntas-frequentes"><b>Perguntas frequentes</b></a>
+  <a href="#perguntas-frequentes"><b>Perguntas frequentes</b></a> ·
+  <a href="#apoie-o-lume"><b>Apoiar</b></a>
 </p>
 
 <p align="center"><img src="imagens/chegada.gif" alt="O Lume voa pela tela, os olhos saltam do corpo, o corpo vira luz e ele diz: Oi, eu sou o Lume" width="100%"></p>
@@ -189,6 +190,12 @@ Não. Ele toca os seus arquivos e controla os apps que você já usa.
 ## Código aberto
 
 O código do Lume é aberto: qualquer pessoa pode ver como ele funciona, adaptar e melhorar. Para mexer nele, veja como [compilar](docs/compilar.md) e como [contribuir](CONTRIBUTING.md).
+
+## Apoie o Lume
+
+O Lume é gratuito. Se ele for útil para você e quiser ajudar no desenvolvimento, dá para apoiar com qualquer valor. É voluntário e não muda nada no app.
+
+<p align="center"><a href="https://ko-fi.com/Q3P52DLMI7"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Apoie o Lume no Ko-fi"></a></p>
 
 ---
 
